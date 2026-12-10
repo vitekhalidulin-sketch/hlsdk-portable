@@ -7,6 +7,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          repository: FWGS/hlsdk-portable
+          ref: mobile_hacks
           submodules: recursive
       - uses: actions/setup-java@v4
         with:
@@ -14,6 +16,7 @@ jobs:
           java-version: 17
       - name: Patch game code
         run: |
+          curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/dlls/chaos.h -o dlls/chaos.h
           python3 - <<'PY'
           f = 'dlls/player.cpp'
           s = open(f, encoding='latin-1').read()
